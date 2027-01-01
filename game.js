@@ -1,5 +1,5 @@
 "use strict";
-/* Nebula Blast — Block Blast espacial (8x8, 3 peças, limpa linhas/colunas) */
+/* Dudu Blast — Block Blast espacial (8x8, 3 peças, limpa linhas/colunas) */
 
 const SIZE = 8;
 const boardEl = document.getElementById("board");
@@ -55,8 +55,8 @@ const SHAPES = [
 ];
 
 let board, tray, score, best, streak, gameOver, busy;
-best = Number(localStorage.getItem("nebula-blast-best") || 0);
-let soundOn = localStorage.getItem("nebula-blast-sound") !== "off";
+best = Number(localStorage.getItem("dudu-blast-best") || localStorage.getItem("nebula-blast-best") || 0);
+let soundOn = (localStorage.getItem("dudu-blast-sound") || localStorage.getItem("nebula-blast-sound")) !== "off";
 
 /* ---------------- áudio (WebAudio, sem arquivos) ---------------- */
 let audioCtx = null;
@@ -397,7 +397,7 @@ function afterMove() {
   if (!alive) {
     gameOver = true;
     const isRecord = score > best;
-    if (isRecord) { best = score; localStorage.setItem("nebula-blast-best", String(best)); }
+    if (isRecord) { best = score; localStorage.setItem("dudu-blast-best", String(best)); }
     renderScore(); renderTray();
     sfx.over(); buzz([80, 60, 120]);
     document.getElementById("finalScore").textContent = score.toLocaleString("pt-BR");
@@ -412,7 +412,7 @@ const soundBtn = document.getElementById("soundBtn");
 function paintSound() { soundBtn.textContent = soundOn ? "🔊" : "🔇"; }
 soundBtn.addEventListener("click", () => {
   soundOn = !soundOn;
-  localStorage.setItem("nebula-blast-sound", soundOn ? "on" : "off");
+  localStorage.setItem("dudu-blast-sound", soundOn ? "on" : "off");
   paintSound(); if (soundOn) sfx.pick();
 });
 document.getElementById("restartBtn").addEventListener("click", () => { sfx.pick(); newGame(); });
