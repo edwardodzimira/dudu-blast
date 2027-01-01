@@ -1,7 +1,9 @@
-# 🪐 Nebula Blast
+# 🪐 Dudu Blast
 
 Um jogo de blocos no estilo **Block Blast**, com tema do **espaço sideral**:
 nebulosas, planetas, estrelas cadentes e blocos que brilham como gemas cósmicas.
+
+🎮 **Jogue agora:** https://dudu-blast.vercel.app
 
 ## Como jogar
 
